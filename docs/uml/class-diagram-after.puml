@@ -1,0 +1,78 @@
+@startuml
+' ============================================
+' World of Zuul 命令模式重构后的类结构
+' 对应提交：bc25834（refactor）及之后版本
+' ============================================
+skinparam classAttributeIconSize 0
+hide empty members
+
+abstract class Command {
+  # secondWord : String
+  + getSecondWord() : String
+  + hasSecondWord() : boolean
+  + {abstract} execute(game : Game) : boolean
+}
+
+enum CommandWord {
+  GO
+  HELP
+  LOOK
+  QUIT
+  UNKNOWN
+  + toString() : String
+  + createCommand(secondWord : String) : Command
+}
+
+class CommandWords {
+  - validCommands : HashMap~String, CommandWord~
+  + getCommandWord(word : String) : CommandWord
+  + isCommand(aString : String) : boolean
+  + showAll() : void
+}
+
+class Game {
+  - parser : Parser
+  - currentRoom : Room
+  + play() : void
+  + processCommand(command : Command) : boolean
+  + printHelp() : void
+  + goRoom(command : Command) : void
+  + look() : void
+  + quit(command : Command) : boolean
+  + getCurrentRoom() : Room
+}
+
+class Parser {
+  - commands : CommandWords
+  - reader : Scanner
+  + getCommand() : Command
+  + showCommands() : void
+}
+
+class Room {
+  - description : String
+  - exits : HashMap~String, Room~
+  + setExit(direction : String, neighbor : Room) : void
+  + getExit(direction : String) : Room
+  + getShortDescription() : String
+  + getLongDescription() : String
+}
+
+class GoCommand
+class HelpCommand
+class LookCommand
+class QuitCommand
+class UnknownCommand
+
+Command <|-- GoCommand
+Command <|-- HelpCommand
+Command <|-- LookCommand
+Command <|-- QuitCommand
+Command <|-- UnknownCommand
+CommandWord ..> Command : 创建
+Game ..> Command : 执行
+Game --> Parser
+Game --> Room
+Parser --> CommandWords
+CommandWords ..> CommandWord
+@enduml

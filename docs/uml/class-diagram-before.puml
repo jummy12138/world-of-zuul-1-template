@@ -1,0 +1,55 @@
+@startuml
+' ============================================
+' World of Zuul 样例工程原始类结构（重构前）
+' 对应提交：8e7a6af（命令模式重构之前的版本）
+' ============================================
+skinparam classAttributeIconSize 0
+hide empty members
+
+class Game {
+  - parser : Parser
+  - currentRoom : Room
+  + play() : void
+  - processCommand(command : Command) : boolean
+  - printHelp() : void
+  - goRoom(command : Command) : void
+  - quit(command : Command) : boolean
+}
+
+class Parser {
+  - commands : CommandWords
+  - reader : Scanner
+  + getCommand() : Command
+  + showCommands() : void
+}
+
+class Command {
+  - commandWord : String
+  - secondWord : String
+  + getCommandWord() : String
+  + getSecondWord() : String
+  + isUnknown() : boolean
+  + hasSecondWord() : boolean
+}
+
+class CommandWords {
+  - {static} validCommands : String[]
+  + isCommand(aString : String) : boolean
+  + showAll() : void
+}
+
+class Room {
+  - description : String
+  - exits : HashMap~String, Room~
+  + setExit(direction : String, neighbor : Room) : void
+  + getExit(direction : String) : Room
+  + getShortDescription() : String
+  + getLongDescription() : String
+}
+
+Game --> Parser
+Game --> Room
+Parser --> CommandWords
+Parser ..> Command : 创建
+Game ..> Command : 使用
+@enduml

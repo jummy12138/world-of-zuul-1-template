@@ -81,6 +81,10 @@ classDiagram
 
 ## 2. 标注样例工程中的代码
 
+> 说明：本文中的 UML 图同时提供 PlantUML 源文件，位于 `docs/uml/` 目录
+> （`class-diagram-before.puml`、`class-diagram-after.puml`），可在 IntelliJ IDEA
+> 中安装 PlantUML Integration 插件打开并导出 PNG 图片.
+
 基于 Javadoc 规范，对样例工程全部源代码进行了包、类、字段、方法、参数、返回值及关键代码片段层次的注释标注，主要内容包括：
 
 - **包层次**：在 `package-info.java` 中编写包级文档，说明包职责与主要类分工；
